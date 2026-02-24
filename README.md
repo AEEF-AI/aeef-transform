@@ -104,14 +104,14 @@ See `shared/checklists/` for detailed phase checklists.
 
 ## Maturity Target
 
-This tier targets **AEEF Maturity Level 3–4** (Defined → Managed). For Level 4–5 (Managed → AI-First), see the [Production Tier](https://github.com/aeef-ai/aeef-production).
+This tier targets **AEEF Maturity Level 3–4** (Defined → Managed). For Level 4–5 (Managed → AI-First), see the [Production Tier](https://github.com/BalrogEG/aeef-production).
 
 ## Related Resources
 
 - [AEEF Standards](https://aeef.ai) — Full framework documentation
-- [Quick Start Tier](https://github.com/aeef-ai/aeef-quickstart) — 30-minute setup (Tier 1)
-- [Production Tier](https://github.com/aeef-ai/aeef-production) — Enterprise platform (Tier 3)
-- [Config Packs](https://github.com/aeef-ai/aeef-config-packs) — Standalone drop-in configs
+- [Quick Start Tier](https://github.com/BalrogEG/aeef-quickstart) — 30-minute setup (Tier 1)
+- [Production Tier](https://github.com/BalrogEG/aeef-production) — Enterprise platform (Tier 3)
+- [Config Packs](https://github.com/BalrogEG/aeef-config-packs) — Standalone drop-in configs
 - [Transformation Docs](https://aeef.ai/reference-implementations/transform/) — Tier 2 documentation
 
 ## License
