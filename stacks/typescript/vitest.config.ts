@@ -1,0 +1,26 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: 'node',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html', 'lcov'],
+      thresholds: {
+        lines: 80,
+        branches: 70,
+        functions: 80,
+        statements: 80,
+      },
+      exclude: [
+        'node_modules/',
+        'dist/',
+        'scripts/',
+        '*.config.*',
+        'tests/fixtures/',
+      ],
+    },
+    include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
+  },
+});

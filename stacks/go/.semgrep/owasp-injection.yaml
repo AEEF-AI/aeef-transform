@@ -1,0 +1,30 @@
+rules:
+  - id: command-injection-go
+    patterns:
+      - pattern-either:
+          - pattern: exec.Command("sh", "-c", $CMD)
+          - pattern: exec.Command("bash", "-c", $CMD)
+          - pattern: exec.Command("/bin/sh", "-c", $CMD)
+    message: >
+      Potential command injection via shell execution. Use exec.Command
+      with explicit argument lists instead of shell interpretation.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A03:2021
+
+  - id: unsafe-deserialization-go
+    patterns:
+      - pattern: |
+          encoding/gob.NewDecoder($INPUT).Decode(...)
+    message: >
+      Gob deserialization of untrusted data can be unsafe. Validate
+      and sanitize input before deserialization.
+    severity: WARNING
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A08:2021

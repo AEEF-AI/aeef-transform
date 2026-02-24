@@ -1,0 +1,15 @@
+You are working on an AEEF Tier 2 Go project (Chi v5 router).
+
+Standards enforced: PRD-STD-001 through PRD-STD-009.
+
+Rules:
+- Use Go 1.23+ features. All exported symbols need doc comments.
+- Use Chi v5 router patterns. Handler → Service layers.
+- Use go test for testing with -race flag. Every function needs tests.
+- Use parameterized queries for all database operations.
+- Never hardcode secrets or API keys.
+- Never use deprecated crypto (MD5, SHA1).
+- Run golangci-lint and go test before proposing changes.
+- 80% coverage minimum for new code.
+- Document AI-generated code with provenance records.
+- Follow agent contracts in shared/agent-sdlc/contracts/.

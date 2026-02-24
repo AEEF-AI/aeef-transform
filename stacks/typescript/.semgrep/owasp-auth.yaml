@@ -1,0 +1,32 @@
+rules:
+  - id: hardcoded-jwt-secret
+    patterns:
+      - pattern-either:
+          - pattern: jwt.sign($PAYLOAD, "...", ...)
+          - pattern: jwt.sign($PAYLOAD, '...', ...)
+          - pattern: jwt.verify($TOKEN, "...", ...)
+          - pattern: jwt.verify($TOKEN, '...', ...)
+    message: >
+      Hardcoded JWT secret. Use environment variables for secrets.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A02:2021
+
+  - id: weak-password-hash
+    patterns:
+      - pattern-either:
+          - pattern: crypto.createHash("md5").update($PASS)
+          - pattern: crypto.createHash("sha1").update($PASS)
+          - pattern: crypto.createHash("sha256").update($PASS)
+    message: >
+      Weak password hashing. Use bcrypt, scrypt, or argon2 for password
+      hashing, not raw hash functions.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A02:2021

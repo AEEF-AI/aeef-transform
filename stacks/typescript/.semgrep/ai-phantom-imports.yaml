@@ -1,0 +1,12 @@
+rules:
+  - id: ai-phantom-import-check
+    pattern: |
+      import $NAME from "$PKG"
+    message: >
+      Verify that the package '$PKG' exists in package.json. AI tools may
+      suggest packages that do not exist (phantom dependencies).
+    severity: INFO
+    languages: [typescript, javascript]
+    metadata:
+      category: correctness
+      aeef-standard: PRD-STD-008

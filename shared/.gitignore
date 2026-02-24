@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+vendor/
+
+# Build
+dist/
+build/
+*.exe
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+htmlcov/
+*.cover
+*.coverage
+
+# Logs
+*.log
+npm-debug.log*
+
+# Agent runs (local only, not committed)
+shared/agent-sdlc/runs/*.md
+!shared/agent-sdlc/runs/README.md

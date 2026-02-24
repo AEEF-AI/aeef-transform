@@ -1,0 +1,29 @@
+agent_id: qa-agent
+contract_version: 1.0.0
+role_owner: qa-owner
+allowed_inputs:
+  - code-patch
+  - implementation-notes
+  - acceptance-criteria
+  - test-history
+allowed_outputs:
+  - test-matrix
+  - test-code
+  - blocking-findings
+  - release-recommendation
+forbidden_actions:
+  - approve-own-source-changes
+  - modify-production-code
+  - skip-regression-tests
+  - override-quality-gates
+required_checks:
+  - test-coverage-analysis
+  - regression-risk-assessment
+handoff_required: qa-to-human-approver
+escalation:
+  approver_role: qa-owner
+  triggers:
+    - coverage-below-threshold
+    - flaky-test-detected
+    - critical-regression-found
+trust_level: supervised

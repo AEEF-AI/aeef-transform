@@ -1,0 +1,27 @@
+rules:
+  - id: ai-deprecated-md5-go
+    patterns:
+      - pattern-either:
+          - pattern: md5.New()
+          - pattern: md5.Sum(...)
+    message: >
+      MD5 is cryptographically broken. Use SHA-256 or better.
+      AI-generated code frequently suggests outdated algorithms.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-deprecated-sha1-go
+    patterns:
+      - pattern-either:
+          - pattern: sha1.New()
+          - pattern: sha1.Sum(...)
+    message: >
+      SHA-1 is deprecated for security use. Use SHA-256 or better.
+    severity: WARNING
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

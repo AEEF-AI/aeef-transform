@@ -1,0 +1,32 @@
+version: 1
+project: aeef-transform
+owners:
+  product-owner: "Product Owner"
+  tech-lead: "Tech Lead"
+  qa-owner: "QA Lead"
+  security-champion: "Security Champion"
+agents:
+  - agent_id: product-agent
+    role_owner: product-owner
+    contract: shared/agent-sdlc/contracts/product-agent.yaml
+    prompt: shared/agent-sdlc/prompts/product-agent.md
+    status: active
+    trust_level: supervised
+  - agent_id: developer-agent
+    role_owner: tech-lead
+    contract: shared/agent-sdlc/contracts/developer-agent.yaml
+    prompt: shared/agent-sdlc/prompts/developer-agent.md
+    status: active
+    trust_level: supervised
+  - agent_id: qa-agent
+    role_owner: qa-owner
+    contract: shared/agent-sdlc/contracts/qa-agent.yaml
+    prompt: shared/agent-sdlc/prompts/qa-agent.md
+    status: active
+    trust_level: supervised
+  - agent_id: security-agent
+    role_owner: security-champion
+    contract: shared/agent-sdlc/contracts/security-agent.yaml
+    prompt: shared/agent-sdlc/prompts/security-agent.md
+    status: active
+    trust_level: supervised

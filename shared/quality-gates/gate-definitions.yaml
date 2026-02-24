@@ -1,0 +1,83 @@
+version: 1
+gates:
+  - id: lint
+    name: Linting
+    description: Code style and static analysis
+    required: true
+    failure_action: block_merge
+    standards: [PRD-STD-002]
+
+  - id: typecheck
+    name: Type Checking
+    description: Static type verification
+    required: true
+    failure_action: block_merge
+    standards: [PRD-STD-002]
+
+  - id: unit-tests
+    name: Unit Tests
+    description: Automated test execution with coverage
+    required: true
+    failure_action: block_merge
+    thresholds:
+      line_coverage: 80
+      branch_coverage: 70
+    standards: [PRD-STD-003]
+
+  - id: sast
+    name: SAST Scan
+    description: Static application security testing
+    required: true
+    failure_action: block_merge
+    thresholds:
+      max_critical: 0
+      max_high: 0
+    standards: [PRD-STD-004]
+
+  - id: sca
+    name: SCA Scan
+    description: Software composition analysis
+    required: true
+    failure_action: block_merge
+    thresholds:
+      max_critical: 0
+    standards: [PRD-STD-008]
+
+  - id: secret-detection
+    name: Secret Detection
+    description: Scan for hardcoded secrets
+    required: true
+    failure_action: block_merge
+    standards: [PRD-STD-004]
+
+  - id: license-check
+    name: License Compliance
+    description: Verify dependency licenses
+    required: true
+    failure_action: block_merge
+    prohibited_licenses: [GPL-2.0, GPL-3.0, AGPL-3.0, SSPL-1.0]
+    standards: [PRD-STD-008]
+
+  - id: schema-validation
+    name: Schema Validation
+    description: Validate JSON artifacts against schemas
+    required: true
+    failure_action: block_merge
+    standards: [PRD-STD-005]
+
+  - id: mutation-testing
+    name: Mutation Testing
+    description: Verify test effectiveness
+    required: false
+    failure_action: warn
+    thresholds:
+      mutation_score: 60
+    standards: [PRD-STD-003]
+
+  - id: pr-metadata
+    name: PR Metadata Validation
+    description: Verify AI disclosure fields present
+    required: true
+    failure_action: block_merge
+    required_fields: [AI-Usage, AI-Prompt-Ref]
+    standards: [PRD-STD-005, PRD-STD-009]

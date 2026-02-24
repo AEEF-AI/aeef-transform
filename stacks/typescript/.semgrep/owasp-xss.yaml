@@ -1,0 +1,26 @@
+rules:
+  - id: express-xss-no-escape
+    patterns:
+      - pattern: res.send($USER_INPUT)
+      - pattern-not: res.send(escape($USER_INPUT))
+    message: >
+      Potential XSS: sending user input directly in response without
+      sanitization. Escape or sanitize user-controlled data.
+    severity: WARNING
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A03:2021
+
+  - id: innerHTML-assignment
+    pattern: $EL.innerHTML = $VALUE
+    message: >
+      Direct innerHTML assignment may lead to XSS. Use textContent
+      or a sanitization library.
+    severity: WARNING
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A03:2021

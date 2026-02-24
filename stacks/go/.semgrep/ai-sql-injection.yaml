@@ -1,0 +1,26 @@
+rules:
+  - id: ai-sql-sprintf-go
+    patterns:
+      - pattern: |
+          $DB.Query(fmt.Sprintf("...", ...), ...)
+    message: >
+      fmt.Sprintf in SQL query. Use parameterized queries with $1/$2
+      placeholders instead. AI-generated code frequently lacks proper
+      SQL parameterization.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-sql-concat-go
+    patterns:
+      - pattern: |
+          $DB.Query("..." + $INPUT + "...", ...)
+    message: >
+      String concatenation in SQL query. Use parameterized queries instead.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

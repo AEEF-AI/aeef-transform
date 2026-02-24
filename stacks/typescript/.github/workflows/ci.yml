@@ -1,0 +1,153 @@
+name: "TypeScript CI — AEEF Tier 2"
+
+on:
+  pull_request:
+    paths:
+      - "stacks/typescript/**"
+      - "shared/**"
+  push:
+    branches: [main]
+    paths:
+      - "stacks/typescript/**"
+      - "shared/**"
+
+defaults:
+  run:
+    working-directory: stacks/typescript
+
+jobs:
+  lint:
+    name: Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: stacks/typescript/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+
+  typecheck:
+    name: Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: stacks/typescript/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+
+  test:
+    name: Test & Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: stacks/typescript/package-lock.json
+      - run: npm ci
+      - run: npm run test
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: typescript-coverage
+          path: stacks/typescript/coverage/
+
+  sast:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: returntocorp/semgrep-action@v1
+        with:
+          config: >-
+            stacks/typescript/.semgrep/
+            p/typescript
+            p/nodejs
+            p/owasp-top-ten
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+  sca:
+    name: SCA & License Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: stacks/typescript/package-lock.json
+      - run: npm ci
+      - name: npm audit
+        run: npm audit --audit-level=critical
+      - name: License check
+        run: npx license-checker --failOn 'GPL-2.0;GPL-3.0;AGPL-3.0;SSPL-1.0'
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: stacks/typescript/
+          severity: CRITICAL,HIGH
+
+  secret-detection:
+    name: Secret Detection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  schema-validation:
+    name: Schema Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: stacks/typescript/package-lock.json
+      - run: npm ci
+      - run: npm run schema:validate
+
+  mutation-testing:
+    name: Mutation Testing
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: stacks/typescript/package-lock.json
+      - run: npm ci
+      - run: npm run test:mutation
+        continue-on-error: true
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: typescript-mutation-report
+          path: stacks/typescript/reports/mutation/
+
+  quality-gate:
+    name: Quality Gate
+    needs: [lint, typecheck, test, sast, sca, secret-detection, schema-validation]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All quality gates passed"
+        working-directory: .

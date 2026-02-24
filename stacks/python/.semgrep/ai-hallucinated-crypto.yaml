@@ -1,0 +1,17 @@
+rules:
+  - id: ai-hallucinated-crypto-python
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.$FUNC(...)
+          - pattern: cryptography.$MODULE.$FUNC(...)
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: ^(secureHash|safeEncrypt|validateToken|signSecure|hashPassword)$
+    message: >
+      Potentially hallucinated crypto function. Verify this function exists.
+      AI tools frequently generate calls to non-existent security functions.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

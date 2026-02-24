@@ -1,0 +1,31 @@
+rules:
+  - id: command-injection-exec
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec($CMD, ...)
+          - pattern: require('child_process').exec($CMD, ...)
+    message: >
+      Potential command injection via child_process.exec(). Use
+      child_process.execFile() with argument arrays instead.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A03:2021
+
+  - id: path-traversal
+    patterns:
+      - pattern: |
+          path.join(..., $USER_INPUT, ...)
+      - pattern-not: |
+          path.join(..., path.basename($USER_INPUT), ...)
+    message: >
+      Potential path traversal. Validate and sanitize path components.
+      Use path.basename() to strip directory traversal sequences.
+    severity: WARNING
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A01:2021

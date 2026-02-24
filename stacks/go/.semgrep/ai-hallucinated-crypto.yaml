@@ -1,0 +1,15 @@
+rules:
+  - id: ai-hallucinated-crypto-go
+    patterns:
+      - pattern-either:
+          - pattern: crypto.$FUNC(...)
+          - pattern: $PKG.SecureHash(...)
+          - pattern: $PKG.SafeEncrypt(...)
+    message: >
+      Potentially hallucinated crypto function. Verify this function exists.
+      AI tools frequently generate calls to non-existent security functions.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

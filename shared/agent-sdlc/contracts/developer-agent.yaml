@@ -1,0 +1,35 @@
+agent_id: developer-agent
+contract_version: 1.0.0
+role_owner: tech-lead
+allowed_inputs:
+  - approved-user-story
+  - existing-code-context
+  - architecture-constraints
+  - review-feedback
+allowed_outputs:
+  - code-patch
+  - implementation-notes
+  - test-suggestions
+  - refactoring-proposal
+forbidden_actions:
+  - merge-to-main
+  - disable-ci-checks
+  - introduce-secrets
+  - modify-security-controls
+  - skip-code-review
+required_checks:
+  - lint-pass
+  - typecheck-pass
+  - test-pass
+  - sast-scan-pass
+  - coverage-threshold-met
+handoff_required: dev-to-qa
+escalation:
+  approver_role: tech-lead
+  triggers:
+    - architecture-change
+    - auth-or-crypto-change
+    - critical-security-finding
+    - new-dependency-added
+    - database-schema-change
+trust_level: supervised

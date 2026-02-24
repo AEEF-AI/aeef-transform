@@ -1,0 +1,32 @@
+rules:
+  - id: ai-sql-string-concat
+    patterns:
+      - pattern: |
+          $QUERY = "..." + $INPUT + "..."
+      - metavariable-regex:
+          metavariable: $QUERY
+          regex: .*(SELECT|INSERT|UPDATE|DELETE|DROP).*
+    message: >
+      String concatenation in SQL query. AI-generated code frequently lacks
+      proper parameterization. Use prepared statements or parameterized queries.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-sql-template-literal
+    patterns:
+      - pattern: |
+          $QUERY = `...${$INPUT}...`
+      - metavariable-regex:
+          metavariable: $QUERY
+          regex: .*(SELECT|INSERT|UPDATE|DELETE|DROP).*
+    message: >
+      Template literal in SQL query with interpolated values. Use
+      parameterized queries instead.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

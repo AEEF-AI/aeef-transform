@@ -1,0 +1,37 @@
+rules:
+  - id: ai-sql-fstring-python
+    patterns:
+      - pattern: |
+          $CURSOR.execute(f"...{$INPUT}...")
+    message: >
+      f-string in SQL query. Use parameterized queries instead.
+      AI-generated code frequently lacks proper SQL parameterization.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-sql-format-python
+    patterns:
+      - pattern: |
+          $CURSOR.execute("...".format(...))
+    message: >
+      str.format() in SQL query. Use parameterized queries instead.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-sql-percent-python
+    patterns:
+      - pattern: |
+          $CURSOR.execute("..." % ...)
+    message: >
+      Percent formatting in SQL query. Use parameterized queries instead.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

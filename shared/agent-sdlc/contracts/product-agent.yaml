@@ -1,0 +1,29 @@
+agent_id: product-agent
+contract_version: 1.0.0
+role_owner: product-owner
+allowed_inputs:
+  - business-requirements
+  - user-feedback
+  - market-research
+  - existing-product-specs
+allowed_outputs:
+  - user-story
+  - acceptance-criteria
+  - scope-document
+  - priority-ranking
+forbidden_actions:
+  - edit-production-code
+  - modify-infrastructure
+  - access-customer-data
+  - approve-own-stories
+required_checks:
+  - story-format-valid
+  - acceptance-criteria-present
+handoff_required: product-to-dev
+escalation:
+  approver_role: product-owner
+  triggers:
+    - scope-change-gt-20-percent
+    - new-data-processing-requirement
+    - breaking-api-change
+trust_level: supervised

@@ -1,0 +1,27 @@
+rules:
+  - id: ai-deprecated-crypto-md5
+    patterns:
+      - pattern-either:
+          - pattern: crypto.createHash("md5")
+          - pattern: crypto.createHash('md5')
+    message: >
+      MD5 is cryptographically broken. AI-generated code frequently suggests
+      outdated algorithms. Use SHA-256 or better.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-deprecated-crypto-sha1
+    patterns:
+      - pattern-either:
+          - pattern: crypto.createHash("sha1")
+          - pattern: crypto.createHash('sha1')
+    message: >
+      SHA-1 is deprecated for security use. Use SHA-256 or better.
+    severity: WARNING
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

@@ -1,0 +1,16 @@
+rules:
+  - id: ai-hallucinated-crypto
+    patterns:
+      - pattern: crypto.$FUNC(...)
+      - metavariable-regex:
+          metavariable: $FUNC
+          regex: ^(secureHash|safeEncrypt|validateToken|signSecure|hashPassword|verifySignature)$
+    message: >
+      Potentially hallucinated crypto function '$FUNC'. Verify this function
+      exists in the Node.js crypto module. AI tools frequently generate
+      calls to non-existent security functions.
+    severity: ERROR
+    languages: [typescript, javascript]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

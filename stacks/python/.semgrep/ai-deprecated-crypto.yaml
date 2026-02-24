@@ -1,0 +1,27 @@
+rules:
+  - id: ai-deprecated-md5-python
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.new("md5", ...)
+    message: >
+      MD5 is cryptographically broken. AI-generated code frequently uses
+      outdated algorithms. Use SHA-256 or better.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+
+  - id: ai-deprecated-sha1-python
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.sha1(...)
+          - pattern: hashlib.new("sha1", ...)
+    message: >
+      SHA-1 is deprecated for security use. Use SHA-256 or better.
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004

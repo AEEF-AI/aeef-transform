@@ -1,0 +1,44 @@
+rules:
+  - id: command-injection-subprocess
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.call($CMD, shell=True, ...)
+          - pattern: subprocess.run($CMD, shell=True, ...)
+          - pattern: subprocess.Popen($CMD, shell=True, ...)
+          - pattern: os.system($CMD)
+    message: >
+      Potential command injection. Avoid shell=True with user input.
+      Use subprocess with argument lists instead.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A03:2021
+
+  - id: path-traversal-python
+    patterns:
+      - pattern: open(os.path.join(..., $USER_INPUT, ...), ...)
+    message: >
+      Potential path traversal. Validate and sanitize path components.
+    severity: WARNING
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A01:2021
+
+  - id: pickle-deserialization
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: pickle.load(...)
+    message: >
+      Pickle deserialization is unsafe with untrusted data. Use JSON
+      or other safe serialization formats.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A08:2021

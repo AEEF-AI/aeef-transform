@@ -1,0 +1,61 @@
+{
+  "name": "aeef-transform-typescript",
+  "version": "1.0.0",
+  "description": "AEEF Tier 2 Transformation Reference — TypeScript",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:mutation": "npx stryker run",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "sast": "semgrep --config=.semgrep/ --config=p/typescript --config=p/nodejs --config=p/owasp-top-ten src/",
+    "schema:validate": "node scripts/validate-schemas.mjs",
+    "provenance:generate": "node scripts/generate-provenance.mjs",
+    "kpi:collect": "node scripts/collect-kpi.mjs",
+    "security:audit": "npm audit --audit-level=critical",
+    "security:licenses": "npx license-checker --failOn 'GPL-2.0;GPL-3.0;AGPL-3.0;SSPL-1.0'",
+    "ci:all": "npm run lint && npm run typecheck && npm run test && npm run sast && npm run security:audit && npm run security:licenses && npm run schema:validate"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "helmet": "^8.0.0",
+    "cors": "^2.8.5",
+    "compression": "^1.7.4",
+    "express-rate-limit": "^7.4.0",
+    "pino": "^9.4.0",
+    "pino-http": "^10.3.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/cors": "^2.8.17",
+    "@types/compression": "^1.7.5",
+    "@types/node": "^22.0.0",
+    "@types/uuid": "^10.0.0",
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "eslint": "^9.12.0",
+    "@eslint/js": "^9.12.0",
+    "typescript-eslint": "^8.8.0",
+    "prettier": "^3.3.0",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2",
+    "@stryker-mutator/core": "^8.6.0",
+    "@stryker-mutator/vitest-runner": "^8.6.0",
+    "@stryker-mutator/typescript-checker": "^8.6.0",
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.1"
+  }
+}

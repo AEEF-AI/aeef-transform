@@ -1,0 +1,36 @@
+rules:
+  - id: hardcoded-secret-go
+    patterns:
+      - pattern-either:
+          - pattern: |
+              var $SECRET = "..."
+          - pattern: |
+              const $SECRET = "..."
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: .*(secret|password|apikey|api_key|token|credential).*
+    message: >
+      Hardcoded secret detected. Use environment variables or a secrets
+      manager for sensitive values.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A02:2021
+
+  - id: weak-password-hash-go
+    patterns:
+      - pattern-either:
+          - pattern: md5.Sum([]byte($PASS))
+          - pattern: sha1.Sum([]byte($PASS))
+          - pattern: sha256.Sum256([]byte($PASS))
+    message: >
+      Raw hash functions are not suitable for password hashing. Use
+      bcrypt, scrypt, or argon2 instead.
+    severity: ERROR
+    languages: [go]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A02:2021

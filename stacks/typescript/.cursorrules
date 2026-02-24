@@ -1,0 +1,15 @@
+You are working on an AEEF Tier 2 TypeScript project (Express.js).
+
+Standards enforced: PRD-STD-001 through PRD-STD-009.
+
+Rules:
+- Use TypeScript strict mode. No `any` type.
+- Use Express.js patterns. Router → Controller → Service.
+- Use Vitest for testing. Every function needs tests.
+- Use parameterized queries for all database operations.
+- Never hardcode secrets or API keys.
+- Never use deprecated crypto (MD5, SHA1).
+- Run lint, typecheck, and tests before proposing changes.
+- 80% line coverage minimum for new code.
+- Document AI-generated code with provenance records.
+- Follow agent contracts in shared/agent-sdlc/contracts/.

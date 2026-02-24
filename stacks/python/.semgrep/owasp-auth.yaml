@@ -1,0 +1,33 @@
+rules:
+  - id: hardcoded-secret-python
+    patterns:
+      - pattern-either:
+          - pattern: SECRET_KEY = "..."
+          - pattern: API_KEY = "..."
+          - pattern: PASSWORD = "..."
+          - pattern: TOKEN = "..."
+    message: >
+      Hardcoded secret detected. Use environment variables or a secrets
+      manager for sensitive values.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A02:2021
+
+  - id: weak-password-hash-python
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5($PASS.encode(...))
+          - pattern: hashlib.sha1($PASS.encode(...))
+          - pattern: hashlib.sha256($PASS.encode(...))
+    message: >
+      Weak password hashing. Use bcrypt, scrypt, or argon2 for password
+      hashing, not raw hash functions.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      aeef-standard: PRD-STD-004
+      owasp: A02:2021

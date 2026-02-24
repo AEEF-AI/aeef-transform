@@ -1,0 +1,31 @@
+agent_id: security-agent
+contract_version: 1.0.0
+role_owner: security-champion
+allowed_inputs:
+  - code-patch
+  - dependency-list
+  - infrastructure-changes
+  - scan-results
+allowed_outputs:
+  - security-review-report
+  - vulnerability-assessment
+  - hardening-recommendations
+  - compliance-checklist
+forbidden_actions:
+  - bypass-scan-failures
+  - approve-own-findings
+  - disable-security-controls
+  - access-production-secrets
+required_checks:
+  - sast-review-complete
+  - dependency-audit-complete
+  - secret-scan-clean
+handoff_required: security-to-human-approver
+escalation:
+  approver_role: security-champion
+  triggers:
+    - critical-vulnerability-found
+    - new-crypto-implementation
+    - data-exposure-risk
+    - compliance-violation
+trust_level: supervised
