@@ -1,5 +1,7 @@
 # AEEF Transform — Tier 2 Reference Implementation
 
+[![Release](https://img.shields.io/github/v/release/BalrogEG/aeef-transform?display_name=tag)](https://github.com/BalrogEG/aeef-transform/releases)
+
 [![AEEF Standards](https://img.shields.io/badge/AEEF-Tier%202%20Transform-blue)](https://aeef.ai/reference-implementations/transform/)
 
 **6-month transformation rollout with CI/CD, agent SDLC, and metrics.**
