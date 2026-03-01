@@ -24,6 +24,11 @@ This is the Tier 2 (Transformation) reference implementation of the [AI-Accelera
 | **Phase checklists** | Month-by-month transformation rollout guides |
 | **Feature-complete apps** | Express, FastAPI, and Chi CRUD APIs with full test suites |
 
+Additional adaptation assets for external orchestrators:
+
+- MCP-required / A2A-progressive guidance: `shared/docs/adaptation/mcp-a2a-adaptation.md`
+- Extended orchestration schemas: `hook-contract`, `gate-decision`, `run-ledger-entry`
+
 ## Repository Structure
 
 ```
