@@ -78,6 +78,9 @@ This document maps every AEEF production standard to its concrete implementation
 | Role prompts | Scoped prompt files | `shared/agent-sdlc/prompts/` |
 | Agent contract schema | JSON Schema | `shared/schemas/agent-contract.schema.json` |
 | Handoff artifact schema | JSON Schema | `shared/schemas/handoff-artifact.schema.json` |
+| Hook contract schema | JSON Schema | `shared/schemas/hook-contract.schema.json` |
+| Gate decision schema | JSON Schema | `shared/schemas/gate-decision.schema.json` |
+| Run-ledger entry schema | JSON Schema | `shared/schemas/run-ledger-entry.schema.json` |
 | PR metadata validation | CI gate for AI fields | `shared/quality-gates/gate-definitions.yaml` |
 
 ## Cross-Cutting Concerns
@@ -88,4 +91,5 @@ This document maps every AEEF production standard to its concrete implementation
 | Incident response | AI-specific procedure | `shared/policies/incident-response-ai.md` |
 | Transformation checklists | 3 phase checklists | `shared/checklists/phase-{1,2,3}-*.md` |
 | Architecture decisions | ADR documents | `shared/docs/decisions/` |
+| MCP/A2A adaptation profile | External orchestrator policy | `shared/docs/adaptation/mcp-a2a-adaptation.md` |
 | Remediation tracking | JSON Schema + tracker | `shared/schemas/ai-remediation-program.schema.json` |
